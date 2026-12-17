@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Nox Music",
+    "slug": "nox-music",
+    "version": "1.0.0",
+    "icon": "./assets/branding/app-icon.png",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "noxmusic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.noxmusic.player",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/branding/app-icon.png",
+        "backgroundColor": "#090713"
+      },
+      "permissions": [
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.noxmusic.player",
+      "supportsTablet": true,
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ]
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Nox Music necesita acceder al audio del dispositivo para crear tu biblioteca.",
+          "granularPermissions": [
+            "audio"
+          ]
+        }
+      ],
+      "expo-document-picker",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/branding/app-icon.png",
+          "imageWidth": 240,
+          "resizeMode": "contain",
+          "backgroundColor": "#090713",
+          "dark": {
+            "image": "./assets/branding/app-icon.png",
+            "backgroundColor": "#090713"
+          }
+        }
+      ]
+    ],
+    "web": {
+      "favicon": "./assets/branding/app-icon.png"
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
